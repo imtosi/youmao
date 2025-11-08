@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weird-ass Things I Save</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            background-color: #0a024d; /* 暗灰色背景 */
+            color: #fff;
+            font-family: Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 顶部Logo容器 - 波浪动画 */
+        .logo-container {
+            text-align: center;
+            padding: 80px 0 60px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .logo-wave {
+            display: inline-block;
+            position: relative;
+            animation: wave 3s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-3deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-5px) rotate(3deg); }
+        }
+        
+        .logo-container img {
+            max-width: 600px;
+            height: auto;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+        
+        /* S型飘动的222图片 */
+        .floating-img {
+            position: absolute;
+            width: 70px; /* 固定宽度10px */
+            height: auto;
+            animation: sMove 15s linear infinite;
+            z-index: 5;
+            opacity: 0.8;
+        }
+        
+        @keyframes sMove {
+            0% {
+                transform: translate(10vw, 20vh) rotate(0deg);
+            }
+            25% {
+                transform: translate(30vw, 40vh) rotate(90deg);
+            }
+            50% {
+                transform: translate(70vw, 30vh) rotate(180deg);
+            }
+            75% {
+                transform: translate(50vw, 60vh) rotate(270deg);
+            }
+            100% {
+                transform: translate(10vw, 20vh) rotate(360deg);
+            }
+        }
+        
+        /* 主内容区 */
+        .content {
+            padding: 0 30px 60px 60px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .gallery-item {
+            width: 100%;
+            overflow: visible;
+            transition: all 0.4s ease;
+            position: relative;
+            transform: rotate(var(--rotate)) translate(var(--tx), var(--ty));
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        
+        .image-link {
+            display: block;
+            width: 90%;
+            height: 90%;
+        }
+        
+        .gallery-item img {
+            width: 130%;
+            height: auto;
+            display: block;
+            transition: all 0.4s ease;
+            transform: scale(0.7);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            background: #444; /* 深灰色图片背景 */
+        }
+        
+        /* 悬停效果 */
+        .gallery-item:hover {
+            z-index: 10 !important;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(0.5);
+            animation: shake 0.5s ease-in-out infinite;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: scale(0.8) rotate(var(--hover-rotate)); }
+            25% { transform: scale(0.8) rotate(calc(var(--hover-rotate) - 8deg)); }
+            75% { transform: scale(0.8) rotate(calc(var(--hover-rotate) + 8deg)); }
+        }
+   /* 隐藏的音频元素 */
+        #hover-sound {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 音频元素 -->
+    <audio id="hover-sound" src="123.mp3" preload="auto"></audio>
+    
+    <!-- 顶部Logo -->
+    <div class="logo-container">
+        <div class="logo-wave">
+            <img src="111.png" alt="网站Logo">
+        </div>
+    </div>
+    
+    <!-- S型飘动的222图片 -->
+    <img src="222.png" alt="飘动元素" class="floating-img">
+    
+    <!-- 主内容区 -->
+    <div class="content">
+        <div class="gallery">
+            <!-- 图片项保持随机样式 -->
+            <div class="gallery-item" style="--rotate: -3deg; --tx: 5px; --ty: -10px; --hover-rotate: -3deg; z-index: 1;">
+                <a href="#" class="image-link">
+                    <img src="1.jpg" alt="图片1">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: 2deg; --tx: -8px; --ty: 15px; --hover-rotate: 2deg; z-index: 2;">
+                <a href="#" class="image-link">
+                    <img src="2.jpg" alt="图片2">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: -5deg; --tx: 10px; --ty: 5px; --hover-rotate: -5deg; z-index: 3;">
+                <a href="#" class="image-link">
+                    <img src="3.jpg" alt="图片3">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: 1deg; --tx: -15px; --ty: -5px; --hover-rotate: 1deg; z-index: 4;">
+                <a href="#" class="image-link">
+                    <img src="4.jpg" alt="图片4">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: 4deg; --tx: 5px; --ty: 20px; --hover-rotate: 4deg; z-index: 5;">
+                <a href="#" class="image-link">
+                    <img src="5.jpg" alt="图片5">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: -2deg; --tx: -20px; --ty: 10px; --hover-rotate: -2deg; z-index: 6;">
+                <a href="#" class="image-link">
+                    <img src="6.jpg" alt="图片6">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: 3deg; --tx: 15px; --ty: -15px; --hover-rotate: 3deg; z-index: 7;">
+                <a href="#" class="image-link">
+                    <img src="7.jpg" alt="图片7">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: -4deg; --tx: -10px; --ty: 25px; --hover-rotate: -4deg; z-index: 8;">
+                <a href="#" class="image-link">
+                    <img src="8.jpg" alt="图片8">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: 0deg; --tx: 25px; --ty: 5px; --hover-rotate: 0deg; z-index: 9;">
+                <a href="#" class="image-link">
+                    <img src="9.jpg" alt="图片9">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: 5deg; --tx: -5px; --ty: -20px; --hover-rotate: 5deg; z-index: 10;">
+                <a href="#" class="image-link">
+                    <img src="10.jpg" alt="图片10">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: -1deg; --tx: 20px; --ty: 15px; --hover-rotate: -1deg; z-index: 11;">
+                <a href="#" class="image-link">
+                    <img src="11.jpg" alt="图片11">
+                </a>
+            </div>
+            <div class="gallery-item" style="--rotate: 2deg; --tx: -25px; --ty: -10px; --hover-rotate: 2deg; z-index: 12;">
+                <a href="#" class="image-link">
+                    <img src="12.jpg" alt="图片12">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 随机排列图片顺序
+        document.addEventListener('DOMContentLoaded', function() {
+            const gallery = document.querySelector('.gallery');
+            const items = Array.from(gallery.children);
+            
+            // 洗牌算法随机排序
+            for (let i = items.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                gallery.appendChild(items[j]);
+            }
+            
+            // 为每个项目添加更随机的样式
+            items.forEach(item => {
+                const rotate = (Math.random() * 16 - 8).toFixed(1);
+                const tx = (Math.random() * 60 - 30).toFixed(0);
+                const ty = (Math.random() * 60 - 30).toFixed(0);
+                const zIndex = Math.floor(Math.random() * 12) + 1;
+                
+                item.style.setProperty('--rotate', `${rotate}deg`);
+                item.style.setProperty('--tx', `${tx}px`);
+                item.style.setProperty('--ty', `${ty}px`);
+                item.style.setProperty('--hover-rotate', `${rotate}deg`);
+                item.style.zIndex = zIndex;
+            });
+            
+            // 随机设置222图片的初始位置
+            const floatingImg = document.querySelector('.floating-img');
+            const startX = Math.random() * 80 + 10;
+            const startY = Math.random() * 80 + 10;
+            floatingImg.style.setProperty('--start-x', `${startX}vw`);
+            floatingImg.style.setProperty('--start-y', `${startY}vh`);
+        });
+    </script>
+</body>
+</html>
